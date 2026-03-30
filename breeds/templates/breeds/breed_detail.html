@@ -1,0 +1,33 @@
+{% extends 'breeds/base.html' %}
+
+{% block title %}Detalle{% endblock %}
+
+{% block content %}
+
+{% if breed %}
+
+<h2>{{ breed.attributes.name }}</h2>
+
+<!-- Descripción arriba -->
+<p><strong>Descripción:</strong> {{ breed.attributes.description }}</p>
+
+<!-- Card con atributos organizados -->
+<div class="card mt-3 shadow-sm">
+    <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Grupo:</strong> {{ breed.attributes.group }}</li>
+            <li class="list-group-item"><strong>Origen:</strong> {{ breed.attributes.origin }}</li>
+            <li class="list-group-item"><strong>Temperamento:</strong> {{ breed.attributes.temperament }}</li>
+            <li class="list-group-item"><strong>Vida:</strong> {{ breed.attributes.life.min }} - {{ breed.attributes.life.max }} años</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Botón volver -->
+<a href="/" class="btn btn-secondary mt-3">Volver</a>
+
+{% else %}
+<p>No se encontró la raza.</p>
+{% endif %}
+
+{% endblock %}

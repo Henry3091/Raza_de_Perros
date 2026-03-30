@@ -1,0 +1,33 @@
+{% extends 'breeds/base.html' %}
+
+{% block title %}Razas{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Razas de Perros</h1>
+
+<div class="row">
+    {% for breed in breeds %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    {{ breed.attributes.name }}
+                </h5>
+
+                <p class="text-muted">
+                    {{ breed.attributes.group }}
+                </p>
+
+                <a href="{{ breed.id }}/" class="btn btn-primary">
+                    Ver detalles
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
